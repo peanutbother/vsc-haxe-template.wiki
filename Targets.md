@@ -1,6 +1,4 @@
-# Targets
-
-## Structure
+# Structure
 
 Targets are built upon the Haxe hxml scheme.
 A target is registered in 4 files / folders.
@@ -11,7 +9,7 @@ A target is registered in 4 files / folders.
 * /targets/``<target>``     - target specific imports (classpath).
 * /build/``<target>``       - build output directory of each target.
 
-## Creating of Target-Configurations
+# Creating of Target-Configurations
 
 Considering the Structure of a Target, it is fairly easy to create a new target for the template.
 
@@ -19,7 +17,7 @@ Each target has its own classpath for target-specific includes / shims.
 While some targets use different apis you can create a shim which provides an Interface which adresses this api.
 You can use this to create a shim for e.g. a CommandLine Output.
 
-### /targets.json
+## /targets.json
 
 When a user starts the build task, vscode reads ``targets.json`` to generate a build.hxml file for haxe compiler.
 
@@ -30,7 +28,7 @@ Every value is surrounded by ``"`` and delimited by a ``,`` - just like a regula
 When prepare task is fired, vscode reads all values of this array and reads the corresponding hxml file under ``hxml/<name>.hxml``.
 If this file does not exist, preparation aborts and build wont get fired.
 
-### /.vscode/launch.json
+## /.vscode/launch.json
 
 Before a user could launch the run task it had to be defined.
 
@@ -59,7 +57,7 @@ There are exceptions:
 1. if the target isn't executable by the system through a native application in path
 1. if vscode supports the target as ``type``
 
-#### 1. If the target isn't runnable by default through an application
+### 1. If the target isn't runnable by default through an application
 
 If the target isn't runnable by default through an application just like SWF or AS3,
 we dont't have a way to execute it unfortunately.
@@ -84,7 +82,7 @@ For this reason we pass a string as second parameter to runner.js
 
 This causes runner.js to throw an error with specified message.
 
-#### 2. If vscode supports the target as ``type`` value
+### 2. If vscode supports the target as ``type`` value
 
 E.g. Php supports direct execution and debugging in vscode.
 To be able to do this, we need to install the extension [PHP Debug](https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-debug) from Marketplace
@@ -112,7 +110,7 @@ To be able to do this, we need to install the extension [PHP Debug](https://mark
 * type : target type
 * program : path to compiled executable
 
-### /hxml/target.hxml
+## /hxml/target.hxml
 
 To create a build target you need to save a target hxml as ``/hxml/<target>.hxml``.
 
