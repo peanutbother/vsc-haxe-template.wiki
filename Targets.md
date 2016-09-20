@@ -120,10 +120,8 @@ Example content of ``/hxml/<target>.hxml``
 # My Target
     -cp targets/<target>/
     -<haxe target> build/<target>
-    --next
 ```
 
 * Lines starting with a ``#`` are comments, they don't do anything but inform the human person what this target is about.
 * ``-cp [path]`` : classpath for target specific classes
 * ``<haxe target> [path]`` : this instructs the compiler about what target to compile to and where to save compiled resources.
-* ``--next`` : this is important, it instructs compiler to go to next build target (if there is one)
